@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sunharbor — Coastal Town Client</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div id="game-root">
+    <canvas id="town-canvas"></canvas>
+
+    <!-- Top-Left Location & Controls Pill -->
+    <div id="hud-top-left" class="wood-panel">
+      <div class="location-title" id="hud-location">Sunharbor Cobble Plaza</div>
+      <div class="controls-hint">
+        <span><kbd>WASD</kbd> / Click: Walk</span>
+        <span><kbd>E</kbd>: Talk</span>
+        <span><kbd>N</kbd>: Next Slot</span>
+        <span><kbd>`</kbd>: Debug</span>
+      </div>
+    </div>
+
+    <!-- Top-Right Stardew-Style Clock, Weather & Wallet -->
+    <div id="hud-top-right" class="wood-panel">
+      <div class="clock-row">
+        <span id="hud-season-badge" class="season-pill">Spring</span>
+        <span id="hud-day-label">Day 1 (Mon)</span>
+      </div>
+      <div class="slot-weather-row">
+        <span id="hud-slot-label">Morning</span>
+        <span id="hud-weather-label">Sunny</span>
+      </div>
+      <div id="hud-festival-banner" class="festival-banner hidden"></div>
+      <div class="wallet-row">
+        <span class="coin-tag">$<span id="hud-cash">320</span></span>
+        <span class="mood-tag">Energy <span id="hud-battery">100%</span></span>
+      </div>
+      <div class="hud-btn-row">
+        <button id="btn-step-slot" class="wood-btn primary">Next Slot</button>
+        <button id="btn-auto-play" class="wood-btn">Auto: Off</button>
+        <button id="btn-toggle-debug" class="wood-btn">Debug</button>
+      </div>
+    </div>
+
+    <!-- Bottom Stardew-Style NPC Portrait & Dialogue Card -->
+    <div id="npc-card" class="wood-panel npc-dialog hidden">
+      <button id="btn-close-npc" class="close-x" title="Close (Esc)">×</button>
+      <div class="npc-card-inner">
+        <div class="npc-portrait-box">
+          <canvas id="npc-portrait-canvas" width="72" height="72"></canvas>
+          <div id="npc-stage-pill" class="stage-pill">stranger</div>
+        </div>
+        <div class="npc-main-col">
+          <div class="npc-header-line">
+            <strong id="npc-name">Clara Mercer</strong>
+            <span id="npc-meta" class="npc-sub">30 · Coastal Architect · upbeat</span>
+          </div>
+          <p id="npc-dialogue-line" class="dialogue-quote">"Lovely breeze coming off the harbor today."</p>
+          <div class="bond-meters">
+            <span>Spark: <b id="npc-spark">0</b></span>
+            <span>Comfort: <b id="npc-comfort">5</b></span>
+            <span>Trust: <b id="npc-trust">10</b></span>
+            <span>Learned Interests: <b id="npc-known-interests">?</b></span>
+          </div>
+          <div class="npc-actions-row">
+            <button id="btn-act-chat" class="wood-btn primary">Chat</button>
+            <select id="sel-gift" class="wood-select"></select>
+            <button id="btn-act-gift" class="wood-btn">Give Gift</button>
+            <button id="btn-act-date" class="wood-btn accent">Ask on Date</button>
+            <span id="npc-range-hint" class="range-hint"></span>
+          </div>
+
+          <!-- Ground-truth section visible ONLY when Debug Inspector is toggled ON -->
+          <div id="npc-debug-truth" class="debug-truth-box hidden"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Minimal Debug Drawer (Right Side) -->
+    <aside id="debug-drawer" class="wood-panel debug-drawer hidden">
+      <div class="debug-header">
+        <strong>Sandbox Debug Inspector</strong>
+        <span id="dbg-ledger-pill" class="ledger-ok">$0 Drift</span>
+      </div>
+
+      <div class="debug-section">
+        <label><input type="checkbox" id="chk-los" checked /> Show LOS Sightlines &amp; Wall Fog</label>
+        <label><input type="checkbox" id="chk-grid" /> Show Tile Coords &amp; A* Path</label>
+        <label><input type="checkbox" id="chk-truth" checked /> Reveal Hidden NPC Ground-Truth</label>
+      </div>
+
+      <div class="debug-section">
+        <div class="debug-row">
+          <button id="dbg-step-1" class="wood-btn small">+1 Slot</button>
+          <button id="dbg-step-4" class="wood-btn small">+1 Day</button>
+          <button id="dbg-grant-cash" class="wood-btn small">+$100</button>
+        </div>
+        <div class="debug-row">
+          <select id="dbg-teleport-venue" class="wood-select full"></select>
+          <button id="dbg-btn-teleport" class="wood-btn small">Warp</button>
+        </div>
+        <div class="debug-row">
+          <select id="dbg-weather" class="wood-select full"></select>
+          <button id="dbg-btn-weather" class="wood-btn small">Set</button>
+        </div>
+        <div class="debug-row">
+          <label class="inline-lbl">Seed <input id="dbg-seed" type="number" value="42" class="wood-input" /></label>
+          <label class="inline-lbl">NPCs <input id="dbg-pop" type="number" value="10" min="4" max="42" class="wood-input" /></label>
+          <button id="dbg-btn-reset" class="wood-btn small">Reset</button>
+        </div>
+      </div>
+
+      <div class="debug-section">
+        <div id="dbg-hover-info" class="mono-stat">Tile: (-, -) | Player: (-, -)</div>
+        <div id="dbg-town-summary" class="mono-stat"></div>
+      </div>
+
+      <div class="debug-section log-wrap">
+        <div class="log-heading">Live Simulation Log</div>
+        <ul id="dbg-event-log" class="event-log"></ul>
+      </div>
+    </aside>
+  </div>
+
+  <script src="/static/client.js"></script>
+</body>
+</html>

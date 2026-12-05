@@ -10,6 +10,7 @@ from sunharbor.gate import run_realism_gate
 from sunharbor.sim import TownConfig, TownSimulation
 from sunharbor.traits import compute_latent_compatibility
 from sunharbor.venues import VENUE_CATALOG
+from sunharbor.web import run_web_server
 
 
 def _cmd_sim(args: argparse.Namespace) -> int:
@@ -168,6 +169,18 @@ def build_parser() -> argparse.ArgumentParser:
     p_cmp.add_argument("--index-a", type=int, default=0)
     p_cmp.add_argument("--index-b", type=int, default=1)
     p_cmp.set_defaults(func=_cmd_compatibility)
+
+    p_srv = sub.add_parser("serve", help="Launch the 2D browser town client and debug inspector")
+    p_srv.add_argument("--host", type=str, default="127.0.0.1")
+    p_srv.add_argument("--port", type=int, default=8787)
+    p_srv.add_argument("--seed", type=int, default=42)
+    p_srv.add_argument("--pop", type=int, default=10)
+    p_srv.add_argument("--name", type=str, default="Alex Harbor")
+    p_srv.set_defaults(
+        func=lambda a: (
+            run_web_server(host=a.host, port=a.port, seed=a.seed, population_size=a.pop, player_name=a.name) or 0
+        )
+    )
 
     return parser
 

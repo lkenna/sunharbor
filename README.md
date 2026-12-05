@@ -29,11 +29,18 @@ Zero external runtime dependencies are required beyond the Python standard libra
 | `sunharbor/store.py` | `TownDatabase` SQLite WAL persistence, analytical queries, and JSON checkpoints |
 | `sunharbor/sim.py` | `TownSimulation` coordinator and sovereign human-player avatar hooks (`spawn_human_resident`, `human_visit_venue`, `human_ask_out`) |
 | `sunharbor/gate.py` | 16-check automated QA gate (`X01`, `T01`–`T06`, `B01`–`B07`, `E01`, `V01`) |
-| `sunharbor/cli.py` | Batch inspection CLI (`sim`, `gate`, `dates`, `couples`, `residents`, `venues`, `compatibility`) |
+| `sunharbor/web.py` | Minimal top-down 2D browser client server (`sunharbor/static/`) and live sandbox debug API |
+| `sunharbor/cli.py` | CLI (`serve`, `sim`, `gate`, `dates`, `couples`, `residents`, `venues`, `compatibility`) |
 
 ---
 
 ## Quick Start
+
+Launch the interactive 2D top-down browser client (with built-in debug inspector):
+
+```bash
+python3 -m sunharbor serve --port 8787 --pop 10 --seed 42
+```
 
 Run the full unit test suite:
 

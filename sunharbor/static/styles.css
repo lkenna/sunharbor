@@ -1,0 +1,402 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #1a2634;
+  font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+  color: #3a2313;
+  user-select: none;
+}
+
+#game-root {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+}
+
+#town-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  cursor: crosshair;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Cozy Stardew-inspired carved wood + parchment panel */
+.wood-panel {
+  background: linear-gradient(180deg, #f8edd4 0%, #eddab2 100%);
+  border: 3px solid #5e381d;
+  box-shadow:
+    inset 0 0 0 2px #c89b62,
+    0 5px 14px rgba(15, 10, 5, 0.45);
+  border-radius: 8px;
+  padding: 10px 13px;
+}
+
+#hud-top-left {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  max-width: 390px;
+}
+
+.location-title {
+  font-size: 16px;
+  font-weight: 800;
+  color: #44250f;
+  margin-bottom: 4px;
+}
+
+.controls-hint {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 11.5px;
+  color: #6b482b;
+}
+
+kbd {
+  background: #dfcaa0;
+  border: 1px solid #8c6239;
+  border-radius: 3px;
+  padding: 0 4px;
+  font-family: ui-monospace, Menlo, monospace;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+#hud-top-right {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  min-width: 228px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.clock-row, .slot-weather-row, .wallet-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.season-pill {
+  background: #5b8c3e;
+  color: #fffbe9;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 11.5px;
+  text-transform: capitalize;
+}
+
+.festival-banner {
+  background: #d97a2b;
+  color: #fff9ec;
+  padding: 3px 7px;
+  border-radius: 4px;
+  font-size: 11.5px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.coin-tag {
+  color: #8b5408;
+  background: #f5df93;
+  border: 1px solid #b88828;
+  padding: 2px 7px;
+  border-radius: 4px;
+}
+
+.mood-tag {
+  font-size: 12px;
+  color: #553820;
+}
+
+.hud-btn-row {
+  display: flex;
+  gap: 5px;
+  margin-top: 2px;
+}
+
+.wood-btn {
+  background: linear-gradient(180deg, #e5c48c 0%, #cca062 100%);
+  border: 2px solid #5e381d;
+  color: #381f0e;
+  font-weight: 700;
+  font-size: 12px;
+  padding: 5px 9px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: filter 0.1s;
+}
+
+.wood-btn:hover:not(:disabled) {
+  filter: brightness(1.07);
+}
+
+.wood-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.wood-btn.primary {
+  background: linear-gradient(180deg, #8ec059 0%, #689b38 100%);
+  color: #fffef5;
+  border-color: #375719;
+}
+
+.wood-btn.accent {
+  background: linear-gradient(180deg, #e2786f 0%, #c25048 100%);
+  color: #fff9f5;
+  border-color: #6f231d;
+}
+
+.wood-btn.small {
+  padding: 4px 7px;
+  font-size: 11.5px;
+}
+
+.wood-select, .wood-input {
+  background: #fdf6e4;
+  border: 1.5px solid #7d5331;
+  color: #3a2313;
+  border-radius: 4px;
+  padding: 4px 6px;
+  font-size: 12px;
+}
+
+.wood-select.full {
+  flex: 1;
+  min-width: 0;
+}
+
+.wood-input {
+  width: 52px;
+}
+
+/* Bottom NPC Dialogue Card */
+.npc-dialog {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(740px, calc(100vw - 28px));
+  z-index: 20;
+}
+
+.close-x {
+  position: absolute;
+  top: 6px;
+  right: 9px;
+  background: none;
+  border: none;
+  font-size: 20px;
+  font-weight: 800;
+  color: #6b4223;
+  cursor: pointer;
+}
+
+.npc-card-inner {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+
+.npc-portrait-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+#npc-portrait-canvas {
+  background: #d8e5d0;
+  border: 2px solid #6b4223;
+  border-radius: 6px;
+  image-rendering: pixelated;
+}
+
+.stage-pill {
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  background: #dfcaa0;
+  border: 1px solid #8c6239;
+  border-radius: 4px;
+  padding: 1px 6px;
+}
+
+.npc-main-col {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.npc-header-line {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.npc-header-line strong {
+  font-size: 16px;
+}
+
+.npc-sub {
+  font-size: 12.5px;
+  color: #6b482b;
+}
+
+.dialogue-quote {
+  background: #fbf3df;
+  border-left: 3px solid #b57d43;
+  padding: 6px 9px;
+  border-radius: 4px;
+  font-style: italic;
+  font-size: 13.5px;
+  color: #331d0e;
+}
+
+.bond-meters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 12px;
+  color: #58381d;
+}
+
+.npc-actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.range-hint {
+  font-size: 11.5px;
+  color: #9b3d26;
+  font-weight: 700;
+}
+
+.debug-truth-box {
+  margin-top: 4px;
+  padding: 6px 8px;
+  background: #232b32;
+  color: #d7e6f5;
+  border-radius: 5px;
+  font-family: ui-monospace, Menlo, monospace;
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+/* Right-Side Minimal Debug Drawer */
+.debug-drawer {
+  position: absolute;
+  top: 158px;
+  right: 12px;
+  width: 305px;
+  max-height: calc(100vh - 174px);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow-y: auto;
+  z-index: 15;
+}
+
+.debug-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  border-bottom: 1px solid #c59b65;
+  padding-bottom: 5px;
+}
+
+.ledger-ok {
+  background: #3d7d34;
+  color: #f6fff2;
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.ledger-bad {
+  background: #b03028;
+  color: #fff4f2;
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.debug-section {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 12px;
+  border-bottom: 1px dashed #c8a26e;
+  padding-bottom: 7px;
+}
+
+.debug-row {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+}
+
+.inline-lbl {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.mono-stat {
+  font-family: ui-monospace, Menlo, monospace;
+  font-size: 11px;
+  color: #462a14;
+  line-height: 1.4;
+}
+
+.log-wrap {
+  border-bottom: none;
+}
+
+.log-heading {
+  font-weight: 700;
+  font-size: 11.5px;
+  color: #553419;
+}
+
+.event-log {
+  list-style: none;
+  max-height: 150px;
+  overflow-y: auto;
+  background: #fbf3df;
+  border: 1px solid #bfa074;
+  border-radius: 4px;
+  padding: 5px 7px;
+  font-size: 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
